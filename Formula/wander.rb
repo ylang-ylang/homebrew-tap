@@ -1,7 +1,6 @@
 class Wander < Formula
   desc "Decentralized VPS monitoring and node fleet CLI"
   homepage "https://github.com/ylang-ylang/wander-cli"
-  version "0.1.0"
   license "MIT"
 
   on_macos do
