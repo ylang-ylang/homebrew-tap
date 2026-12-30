@@ -1,27 +1,27 @@
 class Wander < Formula
-  desc "Decentralized VPS monitoring and node fleet CLI"
+  desc "Modular decentralized VPS infrastructure and monitoring CLI"
   homepage "https://github.com/ylang-ylang/wander-cli"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.1.0/wander_0.1.0_darwin_arm64.tar.gz"
-      sha256 "4c39ef57d20705cc0b9e6a93552e35726ca02a062405e2247e77028844ff5bb2"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_darwin_arm64.tar.gz"
+      sha256 "190c2e2a509bcd80cb0bc728ff8733b0f9e28d2e1cb9421b2725a23dd4900e53"
     end
     on_intel do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.1.0/wander_0.1.0_darwin_amd64.tar.gz"
-      sha256 "43b7c2480e97ad713372448984f4c9fa48c554baa281b5f02827a6209319126e"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_darwin_amd64.tar.gz"
+      sha256 "528d2caf3ba2cb32eb871fa85133b64fb5f1b1978adf128f0e4415c8841b0aab"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.1.0/wander_0.1.0_linux_arm64.tar.gz"
-      sha256 "6a6816fb4b018b28026f5adaf496b5bb835189c9c5ecd8ede0c83a9bebb46544"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_linux_arm64.tar.gz"
+      sha256 "cd2916677fe5cd066d99f5408cf56683da5c020db6c34078151d88c13dd2b918"
     end
     on_intel do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.1.0/wander_0.1.0_linux_amd64.tar.gz"
-      sha256 "c42f1402b841fe3b2404fbbe850483b393408e1f8303b83d6ed93ae5d6cf263f"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_linux_amd64.tar.gz"
+      sha256 "e2e5d8a5c8d5a6e1086171842288413011d65e89a682920d09bd9468fa69a2af"
     end
   end
 
@@ -35,12 +35,19 @@ class Wander < Formula
     system bin/"wander", "init", "--dir", cfg, "--domain", "example.com"
     assert_path_exists cfg/"wander.toml"
     system bin/"wander", "--config", cfg, "node", "add",
-           "--name", "us1", "--type", "vps", "--host", "203.0.113.10"
+           "--name", "us1", "--type", "vps", "--host", "203.0.113.10",
+           "--modules", "base,ingress,proxy,security,monitor"
     assert_path_exists cfg/"secrets/us1.basic.json"
     out = testpath/"rendered"
-    system bin/"wander", "--config", cfg, "vps", "mon", "render", "all", "--out", out
-    assert_path_exists out/"us1/compose.yaml"
-    assert_path_exists out/"us1/gate.py"
-    assert_path_exists out/"us1/Caddyfile"
+    system bin/"wander", "--config", cfg, "vps", "render", "all", "--out", out
+    assert_path_exists out/"us1/base/wander-fw.nft"
+    assert_path_exists out/"us1/ingress/haproxy.cfg"
+    assert_path_exists out/"us1/proxy/xray/config.json"
+    assert_path_exists out/"us1/security/compose.yaml"
+    assert_path_exists out/"us1/monitor/compose.yaml"
+    mon_out = testpath/"rendered-mon"
+    system bin/"wander", "--config", cfg, "vps", "mon", "render", "all", "--out", mon_out
+    assert_path_exists mon_out/"us1/compose.yaml"
+    assert_path_exists mon_out/"us1/gate.py"
   end
 end
