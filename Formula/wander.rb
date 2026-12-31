@@ -5,23 +5,23 @@ class Wander < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_darwin_arm64.tar.gz"
-      sha256 "190c2e2a509bcd80cb0bc728ff8733b0f9e28d2e1cb9421b2725a23dd4900e53"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.3.0/wander_0.3.0_darwin_arm64.tar.gz"
+      sha256 "2269e6c6b63974ea36d4bd3d01481b6336ce1022d860133f9b5dd041958ef95b"
     end
     on_intel do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_darwin_amd64.tar.gz"
-      sha256 "528d2caf3ba2cb32eb871fa85133b64fb5f1b1978adf128f0e4415c8841b0aab"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.3.0/wander_0.3.0_darwin_amd64.tar.gz"
+      sha256 "3f75387d239c8c35f9aff0865f283dacf1eebc907ea75e31bec9aec7ce91a5ce"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_linux_arm64.tar.gz"
-      sha256 "cd2916677fe5cd066d99f5408cf56683da5c020db6c34078151d88c13dd2b918"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.3.0/wander_0.3.0_linux_arm64.tar.gz"
+      sha256 "63558a6da84aadcc30cc96bd2db44026c78cbe47ac9efcbdbc42b2408eaffdfd"
     end
     on_intel do
-      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.2.0/wander_0.2.0_linux_amd64.tar.gz"
-      sha256 "e2e5d8a5c8d5a6e1086171842288413011d65e89a682920d09bd9468fa69a2af"
+      url "https://github.com/ylang-ylang/wander-cli/releases/download/v0.3.0/wander_0.3.0_linux_amd64.tar.gz"
+      sha256 "56bcfded9c566a8e3f067aebf14fd1b2cf86b5b3ea9874d65cc1f48e90d271f9"
     end
   end
 
